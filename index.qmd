@@ -20,6 +20,8 @@ include-in-header:
       </script>
 ---
 
+Bad data often loads without complaint and quietly spoils your results later; describing its structure up front lets you catch the problem on arrival.
+
 **Define the shape of your data once, in your own language's main library, and check data against it wherever it enters your code.** Use JSON Schema when that shape has to cross into another language, team or LLM.
 
 | You work in | Start with | Reach for something else when |
