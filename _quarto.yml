@@ -60,3 +60,7 @@ format:
     date-format: "D MMMM YYYY"
     mermaid:
       theme: neutral
+    include-after-body:
+      - text: |
+          <script data-goatcounter="https://structured-data-options.goatcounter.com/count"
+                  async src="//gc.zgo.at/count.js"></script>
