@@ -13,6 +13,12 @@ Here is a small, ordinary file. `NA` is the country code for Namibia, and `-999`
 {{< include examples/research/sites.csv >}}
 ```
 
+Choose your language. Each tab reads the file twice: first letting the tool guess, then stating what the columns are.
+
+::: {.panel-tabset group="language"}
+
+## Python
+
 ```python
 {{< include examples/research/csv_types.py >}}
 ```
@@ -21,9 +27,35 @@ Here is a small, ordinary file. `NA` is the country code for Namibia, and `-999`
 {{< include examples/output/csv_types.txt >}}
 ```
 
-In the first table, site `007` became 7, Namibia became a missing value, and a failed sensor became -999 degrees. No error was raised. The second table is right because the code said what each column was.
+**All three values went wrong.** Site `007` became 7, Namibia became a missing value, and the failed sensor became -999 degrees.
 
-R has the same problem and the same cure: state the types with `colClasses` in `read.csv()` or `col_types` in readr.
+## R
+
+```r
+{{< include examples/research/csv_types.R >}}
+```
+
+```{.default}
+{{< include examples/output/csv_types_r.txt >}}
+```
+
+**All three values went wrong,** in the same way as Python. `<NA>` is how R prints a missing text value. In the readr package, use `col_types` to state the types.
+
+## SQL (DuckDB)
+
+```sql
+{{< include examples/research/csv_types.sql >}}
+```
+
+```{.default}
+{{< include examples/output/csv_types_sql.txt >}}
+```
+
+**One value went wrong.** DuckDB kept `007` and Namibia, but it couldn't know that -999 means "missing".
+
+:::
+
+No tool raised an error, and they didn't all make the same guesses, so one file can give different data in different languages. Stating the types gives the right table in all three.
 
 ## Which format?
 

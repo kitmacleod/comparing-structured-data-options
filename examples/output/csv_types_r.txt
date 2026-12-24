@@ -1,0 +1,8 @@
+  site_id country    visited temp_c
+1       7    <NA> 2026-03-01   21.4
+2      12      GB 2026-03-02 -999.0
+3      12      GB 2026-03-03    9.8
+  site_id country    visited temp_c
+1     007      NA 2026-03-01   21.4
+2     012      GB 2026-03-02     NA
+3     012      GB 2026-03-03    9.8

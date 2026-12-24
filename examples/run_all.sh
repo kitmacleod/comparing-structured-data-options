@@ -16,6 +16,8 @@ tmp="$(mktemp -d)"
  for name in csv_types table_schema sql_example sql_check study unique_rows agreement; do
    run "$name.py" > "$out/$name.txt"
  done
+ run run_sql.py csv_types.sql > "$out/csv_types_sql.txt"
+ Rscript csv_types.R > "$out/csv_types_r.txt"
  run gen-json-schema reading.linkml.yaml > "$tmp/linkml.json"
  python3 -c 'import json, sys; print(json.dumps(json.load(open(sys.argv[1]))["$defs"]["Reading"]["properties"]["temp_c"], indent=2))' "$tmp/linkml.json" > "$out/linkml.txt")
 (cd javascript

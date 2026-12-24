@@ -29,7 +29,7 @@ description: "A first step for each kind of user, and a path for a team."
 
 Jupyter notebooks, R Markdown and Quarto documents are good places to start, because the check, its result and your notes sit together. Check the data straight after loading it, before any analysis:
 
-::: {.panel-tabset}
+::: {.panel-tabset group="language"}
 
 ## Python
 
