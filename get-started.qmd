@@ -25,6 +25,47 @@ description: "A first step for each kind of user, and a path for a team."
 
 **Building with LLMs.** Start with the smallest schema that is useful, allow `null`, and test with text where the answer is missing.
 
+## If you work in notebooks
+
+Jupyter notebooks, R Markdown and Quarto documents are good places to start, because the check, its result and your notes sit together. Check the data straight after loading it, before any analysis:
+
+::: {.panel-tabset}
+
+## Python
+
+```python
+import pandas as pd
+import pandera.pandas as pa
+
+readings = pd.read_csv("readings.csv", dtype={"station": "string"})
+
+pa.DataFrameSchema({
+    "station": pa.Column("string"),
+    "temp_c": pa.Column(float, pa.Check.in_range(-90, 60)),
+}).validate(readings, lazy=True)
+```
+
+## R
+
+```r
+library(checkmate)
+
+readings <- read.csv("readings.csv", colClasses = c(station = "character"))
+
+assert_character(readings$station, any.missing = FALSE)
+assert_numeric(readings$temp_c, lower = -90, upper = 60, any.missing = FALSE)
+```
+
+:::
+
+If the data is bad, the cell shows an error that names the column. By default, rendering an R Markdown or Quarto document stops there too, so you can't publish a report built on data that failed.
+
+Three habits help:
+
+- **Restart and run everything** before you trust a result. Cells run out of order can leave an old, unchecked version of the data in memory.
+- **Move the rules into a file** once a second notebook needs them, such as `checks.py` or `checks.R`, and load it from both. Copied rules drift apart.
+- **Show a short summary** after the check: number of rows, date range and count of missing values. It tells readers what passed, and helps you notice when the data changes.
+
 ## Changing a schema later
 
 | Change | Safe for others? |
