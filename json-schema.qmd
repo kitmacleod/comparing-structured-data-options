@@ -1,0 +1,60 @@
+---
+title: "JSON Schema"
+description: "The shared contract that every language can read."
+---
+
+**JSON Schema is the common language between all the other tools.** It is a JSON document that describes other JSON documents. Use it when data crosses between languages, teams or organisations.
+
+## What it looks like
+
+```json
+{{< include examples/reading.schema.json >}}
+```
+
+- `properties` lists the fields, and `required` says which must be present. Fields are optional unless listed there.
+- `minimum`, `maximum` and `enum` are the rules.
+- `additionalProperties: false` refuses unexpected fields. The default is to allow them.
+
+## Write it, or generate it?
+
+Generate it, in most cases. Every main library in this guide can export a schema from your model, or has a companion that does:
+
+| From | How |
+|---|---|
+| Pydantic | `Reading.model_json_schema()` |
+| msgspec | `msgspec.json.schema(Reading)` |
+| Zod | `z.toJSONSchema(Reading)` |
+| Rust | `schemars::schema_for!(Reading)` |
+| Go | `jsonschema.For[Reading](nil)` |
+
+Write it by hand when no single codebase owns the data, such as a standard shared between organisations. Then treat the schema file as the source and have each language check against it.
+
+Generated schemas are close but not identical. The Go one, for instance, carries no minimum or maximum, because the package takes only a description from the struct tag.
+
+## Check data against it
+
+```python
+{{< include examples/python/jsonschema_example.py >}}
+```
+
+```{.default}
+{{< include examples/output/jsonschema.txt >}}
+```
+
+Other validators: Ajv in JavaScript, jsonvalidate in R, the `jsonschema` crate in Rust, and jsonschema-go in Go.
+
+## Pluses and minuses
+
+**For:** independent of any language, long established, and accepted by OpenAPI and the main LLM APIs.
+
+**Against:** verbose, and it can't express every rule. "The end date is after the start date" has to stay in code. `format: "email"` is also often treated as a note, not a check, unless you switch checking on.
+
+## Which version?
+
+Use **2020-12**, the current version, and say so with `$schema`. You will still meet draft-07 in older tools. The IETF now has a working group turning JSON Schema into a formal standard; as of October 2026 that is still a draft.
+
+## Neighbours you may meet
+
+- **OpenAPI** describes whole web APIs and uses JSON Schema for the data in them.
+- **Protocol Buffers and Avro** also define a schema, and store data in a compact binary form. Consider them for high-volume messaging between services.
+- **Parquet and Arrow** carry column types for tables, but not rules about values.

@@ -1,0 +1,52 @@
+---
+title: "Options compared"
+description: "Strengths, weaknesses, and how twelve setups treat the same bad data."
+---
+
+Validation libraries mostly agree on wrong types, missing fields and bad values. They disagree on extra fields, `null`, and whether to convert text to numbers. Those defaults are what bite when data moves between languages.
+
+## Same bad data, twelve setups
+
+Each setup was given the same six flawed weather readings. Bold marks a result that puts bad data into your program without an error.
+
+{{< include examples/output/_conformance.md >}}
+
+What to take from this:
+
+- **Types alone aren't enough.** A plain dataclass, plain jsonlite and plain `encoding/json` all let bad values in.
+- **Go fills gaps with zero.** A missing temperature became 0 °C, which is a believable reading. The checked version avoids this by using a pointer.
+- **Pydantic converts by default.** Turn on strict mode if text in a number field should be an error.
+- **Extra fields usually vanish without a word.** Pydantic, msgspec, serde and Go can all be set to refuse them, and Zod has `z.strictObject()`.
+- **Zod treats `null` and "absent" as different.** `.optional()` allows only absent. Use `.nullish()` to accept both, for example when a Python or Go service sends `null`.
+
+These are the results for the definitions in this guide, with extra strictness left off. The JSON Schema row refuses extra fields because our schema says `additionalProperties: false`; without that line it accepts them. You can [rerun the comparison](sources.qmd#run-it-yourself).
+
+## Strengths and weaknesses
+
+| Option | Language | Good at | Watch out for |
+|---|---|---|---|
+| **JSON Schema** | Any | A contract every language can read; works with OpenAPI and LLM APIs | Wordy to write by hand; gives you a yes or no, not a typed object |
+| **Dataclasses** | Python | Built in, tidy, quick to write | No checking at all at runtime |
+| **Pydantic** | Python | All four jobs; clear errors; wide support in web and LLM tools | Converts by default; an extra dependency |
+| **msgspec** | Python | Very fast decoding, strict by default | Checks only when decoding, not when you build an object yourself; smaller community |
+| **Pandera** | Python | Rules for data frame columns | For tables, not nested records |
+| **jsonlite + checkmate** | R | Simple, familiar, readable errors | Rules live in a function, so there is no schema to share |
+| **S7** | R | Real classes, checked when created and changed | Doesn't read or write JSON itself |
+| **pointblank** | R | Data quality rules and reports for tables | More than you need for one record |
+| **Zod** | JS/TS | One definition gives you the checks and the TypeScript type | Larger download than its rivals in a browser |
+| **serde** | Rust | The compiler enforces the shape once data is in | Rules on values need another crate |
+| **Structs + validator** | Go | Built-in decoding, rules sit beside the fields | Rules are text in tags, so typos surface only when the code runs |
+
+## Speed
+
+Speed rarely decides this, but it can when you process millions of records. Reading 100,000 small records from JSON in Python took:
+
+| Approach | Time | Checks the data? |
+|---|---|---|
+| msgspec | 29 ms | Yes |
+| `json.loads` alone | 56 ms | No |
+| Pydantic | 157 ms | Yes |
+| `json.loads` into dataclasses | 161 ms | No |
+| `json.loads` plus jsonschema | 2,760 ms | Yes |
+
+The useful finding is that Pydantic's checks cost about the same as building unchecked dataclasses. This is one small record type on one machine, so measure your own data before choosing on speed.

@@ -1,0 +1,113 @@
+---
+title: "R"
+description: "jsonlite and checkmate for records, pointblank for tables, S7 for classes, ellmer for LLMs."
+---
+
+**R has no single equivalent of Pydantic, so you combine small packages.** For most work, read JSON with jsonlite and check it with a short checkmate function.
+
+| You want to | Use |
+|---|---|
+| Read and write JSON | jsonlite |
+| Check values in a function | checkmate |
+| Check a table and get a report | pointblank |
+| Define a class that checks itself | S7 |
+| Check against a shared JSON Schema | jsonvalidate |
+| Extract structured data with an LLM | ellmer |
+
+## jsonlite plus checkmate: the default choice
+
+```r
+install.packages(c("jsonlite", "checkmate"))
+```
+
+```r
+{{< include examples/r/reading.R >}}
+```
+
+```r
+{{< include examples/r/example.R >}}
+```
+
+```{.default}
+{{< include examples/output/r.txt >}}
+```
+
+jsonlite turns an array of records into a data frame, which is usually what you want. It also means a single text value in a number column turns the **whole column** into text without an error. That is why the check matters.
+
+**Against it:** the rules live in a function, so other tools can't read them as a schema.
+
+## pointblank: when the data is a table
+
+pointblank is the nearest R match to Python's Pandera. You list rules for the columns, run them, and get a report of what passed and failed.
+
+```r
+library(pointblank)
+
+create_agent(readings) |>
+  col_is_numeric(temp_c) |>
+  col_vals_between(temp_c, -90, 60) |>
+  col_vals_in_set(status, c("ok", "suspect")) |>
+  interrogate()
+```
+
+## S7: when you want real classes
+
+S7 is a newer object system for R. Properties have types, and a validator runs when the object is created and whenever a property changes.
+
+```r
+library(S7)
+
+Reading <- new_class("Reading",
+  properties = list(
+    station = class_character,
+    temp_c = class_double,
+    status = class_character
+  ),
+  validator = function(self) {
+    if (length(self@temp_c) != 1 || is.na(self@temp_c)) {
+      "@temp_c must be a single number"
+    } else if (self@temp_c < -90 || self@temp_c > 60) {
+      "@temp_c must be between -90 and 60"
+    }
+  }
+)
+
+Reading(station = "LHR", temp_c = 12.5, status = "ok")
+```
+
+It suits package authors more than one-off analysis, and it doesn't handle JSON for you.
+
+## jsonvalidate: checking against a shared schema
+
+Use this when another team gives you a JSON Schema. Choose the `ajv` engine, which the package recommends for new code.
+
+```r
+validator <- jsonvalidate::json_schema$new("reading.schema.json")
+validator$validate('{"station": "LHR", "temp_c": 12.5, "status": "ok"}')
+```
+
+Check that your schema's version is supported before relying on it: the package's own examples use draft-04 and draft-07, not 2020-12.
+
+## ellmer: structured data from an LLM
+
+ellmer has its own small set of type functions, and turns the reply into R objects. An array of objects becomes a data frame.
+
+```r
+library(ellmer)
+
+type_reading <- type_object(
+  station = type_string("Station code"),
+  temp_c = type_number("Air temperature in Celsius"),
+  status = type_enum(c("ok", "suspect")),
+  note = type_string(required = FALSE)
+)
+
+chat <- chat_anthropic()
+chat$chat_structured("Heathrow was 12.5 degrees at noon, sensor fine.", type = type_reading)
+```
+
+Mark a field `required = FALSE` if it might be absent. Otherwise the model may invent a value to fill it. See [structured outputs from LLMs](llm.qmd).
+
+::: {.callout-note}
+The jsonlite and checkmate code was run for this guide. The pointblank, S7, jsonvalidate and ellmer snippets were written from each package's documentation and not run, because those packages weren't available in the test environment.
+:::

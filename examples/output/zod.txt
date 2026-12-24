@@ -1,0 +1,11 @@
+{ station: 'LHR', temp_c: 12.5, status: 'ok' }
+✖ Too big: expected number to be <=60
+  → at temp_c
+✖ Invalid option: expected one of "ok"|"suspect"
+  → at status
+{
+  type: 'number',
+  minimum: -90,
+  maximum: 60,
+  description: 'Air temperature in Celsius'
+}

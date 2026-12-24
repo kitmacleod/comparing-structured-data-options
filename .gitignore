@@ -1,0 +1,8 @@
+/.quarto/
+/_site/
+node_modules/
+target/
+__pycache__/
+.Rhistory
+
+**/*.quarto_ipynb

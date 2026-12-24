@@ -1,0 +1,8 @@
+List of 3
+ $ station: chr "LHR"
+ $ temp_c : num 12.5
+ $ status : chr "ok"
+Assertion on 'x$temp_c' failed: Element 1 is not <= 60. 
+  station temp_c  status        note
+1     LHR   12.5      ok        <NA>
+2     EDI    4.1 suspect sensor iced

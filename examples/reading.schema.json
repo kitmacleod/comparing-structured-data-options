@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reading",
+  "type": "object",
+  "properties": {
+    "station": { "type": "string", "minLength": 1, "description": "Station code" },
+    "temp_c": { "type": "number", "minimum": -90, "maximum": 60, "description": "Air temperature in Celsius" },
+    "status": { "enum": ["ok", "suspect"] },
+    "note": { "type": "string" }
+  },
+  "required": ["station", "temp_c", "status"],
+  "additionalProperties": false
+}

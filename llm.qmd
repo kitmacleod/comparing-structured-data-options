@@ -1,0 +1,51 @@
+---
+title: "Structured outputs from LLMs"
+description: "Send a schema, get matching JSON back, and still validate it."
+---
+
+**The main LLM APIs can now follow a JSON Schema, and their Python and TypeScript SDKs accept Pydantic or Zod models directly.** The definition you wrote for your data can be the one you send to the model.
+
+## Three levels of reliability
+
+1. **Ask in the prompt** for JSON. It usually works and sometimes doesn't.
+2. **JSON mode.** You get valid JSON, but not necessarily your fields.
+3. **Structured outputs.** You supply a schema and the API constrains the reply to it. Use this one where it's available.
+
+## What it looks like
+
+```python
+{{< include examples/python/llm_example.py >}}
+```
+
+This uses Claude, through `pip install anthropic pydantic`. OpenAI's and Google's SDKs follow the same pattern: pass a model, get an object back.
+
+## Each API supports only part of JSON Schema
+
+This is the main surprise. A schema that is perfectly valid may be refused, or have some of its rules ignored.
+
+| | Claude | OpenAI models (Azure's documentation) | Gemini |
+|---|---|---|---|
+| Minimum and maximum | Not in the schema; the Python SDK moves them into the description | Not supported | Supported |
+| Text length | Accepted, not enforced | Not supported | Not listed as supported |
+| Optional fields | Allowed | Every field must be required; allow `null` instead | Allowed |
+| Extra fields | Must be set to `false` | Must be set to `false` | Allowed |
+| Unsupported rules | Most return an error | Not stated | Ignored |
+| Stated size limits | No fixed schema size; very complex schemas are refused | 100 properties, 5 levels deep | Very large or deep schemas may be refused |
+
+Checked on 24 December 2026. These limits change often, so check your provider's page, linked in [sources](sources.qmd). The OpenAI column comes from Microsoft's Azure page and may lag behind OpenAI's own API.
+
+## Habits that work everywhere
+
+- **Validate the reply anyway.** The API may not enforce your limits. Pydantic or Zod will.
+- **Give the model a way to say "not there".** If a field might be missing from the text, allow `null`. A required field invites an invented value.
+- **Describe each field.** Descriptions are instructions to the model: "Air temperature in Celsius" beats `temp_c` alone.
+- **Prefer fixed choices** to free text, and include an `"other"` or `"unknown"` option.
+- **Keep it flat and small.** Split a large extraction into several calls.
+- **Handle the exceptions.** A refusal or a reply cut off by the length limit may not match your schema. Check why the reply stopped before using it.
+- **Check the facts separately.** A perfectly shaped answer can still be wrong.
+
+## Other routes
+
+- **R:** ellmer's `chat_structured()`, shown on the [R page](r.qmd).
+- **Several providers from one codebase:** Instructor in Python or the Vercel AI SDK in TypeScript.
+- **Tool calling:** when a model calls your functions, their inputs are described with JSON Schema too, so the same advice applies.

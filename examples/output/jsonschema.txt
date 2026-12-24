@@ -1,0 +1,2 @@
+$.temp_c 999 is greater than the maximum of 60
+$.status 'broken' is not one of ['ok', 'suspect']

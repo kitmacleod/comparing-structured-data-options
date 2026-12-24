@@ -1,0 +1,4 @@
+station='LHR' temp_c=12.5 status='ok' note=None
+('temp_c',) Input should be less than or equal to 60
+('status',) Input should be 'ok' or 'suspect'
+{'description': 'Air temperature in Celsius', 'maximum': 60, 'minimum': -90, 'title': 'Temp C', 'type': 'number'}

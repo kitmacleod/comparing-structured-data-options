@@ -1,0 +1,49 @@
+---
+title: "JavaScript and TypeScript"
+description: "Zod is the default; Zod Mini and Valibot are much smaller in the browser."
+---
+
+**Use Zod unless you have a reason not to.** You write one definition and get runtime checks, a TypeScript type and a JSON Schema from it.
+
+TypeScript types disappear when the code is built. `JSON.parse(text) as Reading` checks nothing; it only tells the compiler to believe you.
+
+## Getting started with Zod
+
+```bash
+npm install zod
+```
+
+```javascript
+{{< include examples/javascript/reading.js >}}
+```
+
+```javascript
+{{< include examples/javascript/example.js >}}
+```
+
+```{.default}
+{{< include examples/output/zod.txt >}}
+```
+
+- `parse` throws on bad data. `safeParse` returns a result you can inspect, which suits forms and APIs.
+- `z.infer` gives you the TypeScript type, so the type and the checks can't drift apart.
+- Zod refuses `"12.5"` for a number. Use `z.coerce.number()` when you do want conversion, such as for form fields.
+- Unknown fields are dropped. Use `z.strictObject()` to refuse them.
+
+## Exporting a schema
+
+`z.toJSONSchema()` is built in from Zod 4, so you no longer need a separate package. Dates, maps, sets and transforms have no JSON Schema equivalent and throw an error by default. Going the other way, `z.fromJSONSchema()` exists but is marked experimental.
+
+## Alternatives
+
+| Library | Choose it when |
+|---|---|
+| **Zod Mini** | You want Zod's behaviour in a smaller download |
+| **Valibot** | Download size matters most |
+| **TypeBox** | You want to write JSON Schema directly, with TypeScript types |
+| **ArkType** | You like definitions that read like TypeScript itself |
+| **Ajv** | You already have a JSON Schema and need to check against it |
+
+For the reading in this guide, the bundled and compressed size was **26.2 kB with Zod, 5.7 kB with Zod Mini and 1.7 kB with Valibot**. That matters on a public web page and hardly at all on a server.
+
+Many of these libraries share an interface called **Standard Schema**, so frameworks can accept any of them. Choosing one now is less of a commitment than it used to be.

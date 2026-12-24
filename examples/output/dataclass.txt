@@ -1,0 +1,2 @@
+Reading(station='LHR', temp_c=12.5, status='ok', note=None)
+Reading(station='LHR', temp_c='warm', status='broken', note=None)

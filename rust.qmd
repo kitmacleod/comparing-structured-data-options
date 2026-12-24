@@ -1,0 +1,43 @@
+---
+title: "Rust"
+description: "serde for the shape, garde for the rules, schemars for the contract."
+---
+
+**Start with serde, which nearly every Rust project already uses.** It turns JSON into your structs and refuses anything that doesn't fit. Add garde for rules on values and schemars to publish a schema.
+
+| Job | Crate |
+|---|---|
+| Shape and conversion | serde with serde_json |
+| Rules | garde (or the older validator) |
+| Contract | schemars |
+
+## Getting started
+
+```bash
+cargo add serde --features derive
+cargo add serde_json schemars
+cargo add garde --features derive
+```
+
+```rust
+{{< include examples/rust/src/lib.rs >}}
+```
+
+```rust
+{{< include examples/rust/src/bin/example.rs >}}
+```
+
+```{.default}
+{{< include examples/output/rust.txt >}}
+```
+
+## What to know
+
+- **Rust's types do a lot of the work.** `status` is an enum, so an unknown category can't exist in your program. `Option<String>` makes you handle a missing note.
+- **Validation is a separate step.** serde will accept 999 °C. Nothing forces you to call `.validate()`, so do it in one function that everything goes through.
+- **Extra fields are dropped by default.** Add `#[serde(deny_unknown_fields)]` to refuse them.
+- **schemars follows your serde settings**, such as renamed fields. Here it also carried garde's minimum and maximum into the schema.
+
+**Against it:** three crates to do what Pydantic or Zod does in one, and errors stop at the first shape problem.
+
+To check data against a schema someone else wrote, use the `jsonschema` crate.

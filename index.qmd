@@ -1,0 +1,43 @@
+---
+title: "Structured data options: a practical guide"
+description: "Which tool to use to describe, check and exchange structured data, in Python, R, JavaScript, Rust and Go."
+date: 2026-12-24
+---
+
+**Define the shape of your data once, in your own language's main library, and check data against it wherever it enters your code.** Use JSON Schema when that shape has to cross into another language, team or LLM.
+
+| You work in | Start with | Reach for something else when |
+|---|---|---|
+| [Python](python.qmd) | Pydantic | Data never leaves your code (dataclasses), you decode huge volumes (msgspec), or you are checking whole data frames (Pandera) |
+| [R](r.qmd) | jsonlite plus checkmate | You need formal classes (S7), table reports (pointblank) or LLM extraction (ellmer) |
+| [JavaScript or TypeScript](javascript.qmd) | Zod | Browser bundle size matters (Zod Mini or Valibot) |
+| [Rust](rust.qmd) | serde | You need rules on values (add garde) or a published schema (add schemars) |
+| [Go](go.qmd) | Structs with `encoding/json` plus validator | You need a published schema (jsonschema-go) |
+| [Several languages at once](json-schema.qmd) | JSON Schema | One language owns the data: write the model there and export the schema |
+
+## Why bother?
+
+Here is a weather reading with two mistakes in it:
+
+```json
+{"station": "LHR", "temp_c": "warm", "status": "broken"}
+```
+
+Without a check, this loads without complaint and fails later, in a chart, a join or a billing run. With a check, it fails on arrival, with a message that names the field.
+
+A written-down structure gives you:
+
+- **Earlier errors.** Bad data stops at the door, not three steps later.
+- **Documentation that stays true.** The definition is what the code runs.
+- **Editor help.** Autocomplete and type checking come from the same definition.
+- **A shared contract.** Other teams, services and languages can check against it.
+- **More dependable LLM output.** The same definition tells a model which fields to return.
+
+It costs some upfront work, and changes to the shape need care once others depend on it. For a one-off script on data you made yourself, skip it.
+
+## Where to go next
+
+- **Data scientist:** read [the essential parts](essentials.qmd), then [Python](python.qmd) or [R](r.qmd).
+- **Data engineer:** go to [options compared](compare.qmd), then [JSON Schema](json-schema.qmd).
+- **Software engineer:** go to your language's page, then [structured outputs from LLMs](llm.qmd) if you build with them.
+- **Everyone:** [how to get started](get-started.qmd) has a first step you can take today.

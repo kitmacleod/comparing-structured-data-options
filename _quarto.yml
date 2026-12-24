@@ -1,0 +1,54 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+
+website:
+  title: "Structured data options"
+  description: "A practical guide to JSON Schema, Pydantic, Zod, serde and friends, for data scientists and engineers."
+  repo-url: https://github.com/kitmacleod/comparing-structured-data-options
+  repo-actions: [source, issue]
+  search: true
+  page-navigation: true
+  sidebar:
+    style: floating
+    contents:
+      - href: index.qmd
+        text: Which one should I use?
+      - href: essentials.qmd
+        text: The essential parts
+      - href: compare.qmd
+        text: Options compared
+      - href: get-started.qmd
+        text: How to get started
+      - section: By language
+        contents:
+          - href: json-schema.qmd
+            text: JSON Schema
+          - href: python.qmd
+            text: Python
+          - href: r.qmd
+            text: R
+          - href: javascript.qmd
+            text: JavaScript and TypeScript
+          - href: rust.qmd
+            text: Rust
+          - href: go.qmd
+            text: Go
+      - href: llm.qmd
+        text: Structured outputs from LLMs
+      - href: sources.qmd
+        text: Sources and testing
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [darkly, theme.scss]
+    toc: true
+    code-copy: true
+    code-overflow: scroll
+    date-format: "D MMMM YYYY"
+    mermaid:
+      theme: neutral

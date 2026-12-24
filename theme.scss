@@ -1,0 +1,22 @@
+/*-- scss:rules --*/
+// Wide tables scroll sideways on phones instead of being squashed or cut off.
+main table.table {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  margin-bottom: 1.75rem;
+}
+main table.table td {
+  vertical-align: top;
+}
+@media (max-width: 767px) {
+  main table.table th,
+  main table.table td {
+    min-width: 5.2rem;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+}
+#title-block-header {
+  margin-bottom: 1.25rem;
+}

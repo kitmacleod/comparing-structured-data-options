@@ -1,0 +1,50 @@
+---
+title: "Sources and testing"
+description: "What was run, with which versions, and where the facts came from."
+---
+
+The comparison and most code samples were run on 24 December 2026, and the output shown is what they printed.
+
+## Versions used
+
+| Language | Version | Libraries |
+|---|---|---|
+| Python | 3.13 | Pydantic 2.14.4, msgspec 0.23.0, jsonschema 4.26.0, Pandera 0.37.1 |
+| JavaScript | Node 22.24 | Zod 4.6.7, Valibot 1.6.0 (size test only) |
+| Rust | 1.97 | serde 1, garde 0.23, schemars 1.2 |
+| Go | 1.27.5 | validator 10.30.6, jsonschema-go 0.4.4 |
+| R | 4.3.3 | jsonlite, checkmate |
+
+## What wasn't run
+
+- **The LLM example** was not sent to a live API. We checked only that it loads with version 2.25.0 of the `anthropic` package, and how that package rewrites the schema.
+- **pointblank, S7, jsonvalidate and ellmer** snippets come from their documentation.
+- Remarks on attrs, TypeBox, ArkType, Ajv, Instructor, the Vercel AI SDK, OpenAPI, Protocol Buffers, Avro, Parquet and Arrow are general knowledge, not tested here.
+
+## Run it yourself
+
+Everything is in the [`examples` folder](https://github.com/kitmacleod/comparing-structured-data-options/tree/main/examples). With uv, Node, Rust, Go and R installed:
+
+```bash
+./examples/run_all.sh
+```
+
+This reruns each example, saves its output and rebuilds the comparison table.
+
+The speed figures are the best of seven runs (one for jsonschema) on a cloud machine. The JavaScript sizes were bundled with esbuild, minified and compressed with gzip.
+
+## Sources
+
+**JSON Schema:** [specification](https://json-schema.org/specification) · [IETF draft](https://datatracker.ietf.org/doc/draft-ietf-jsonschema-json-schema/)
+
+**Python:** [dataclasses](https://docs.python.org/3/library/dataclasses.html) · [Pydantic 2.14 release](https://pydantic.dev/articles/pydantic-v2-14-release) · [msgspec structs](https://jcristharif.com/msgspec/structs.html)
+
+**R:** [ellmer structured data](https://cloud.r-project.org/web/packages/ellmer/vignettes/structured-data.html) · [S7 classes](https://search.r-project.org/CRAN/packages/S7/vignettes/classes-objects.html) · [jsonvalidate](https://docs.ropensci.org/jsonvalidate/articles/jsonvalidate.html) · [pointblank](https://rstudio.github.io/pointblank/reference/index.html)
+
+**JavaScript:** [Zod and JSON Schema](https://zod.dev/json-schema) · [Standard Schema](https://github.com/standard-schema/standard-schema)
+
+**Rust:** [schemars](https://docs.rs/schemars/1.2.3) · [garde](https://docs.rs/garde)
+
+**Go:** [Go 1.27 release notes](https://go.dev/doc/go1.27) · [jsonschema-go announcement](https://opensource.googleblog.com/2026/01/a-json-schema-package-for-go.html) · [jsonschema-go reference](https://pkg.go.dev/github.com/google/jsonschema-go/jsonschema)
+
+**LLM APIs:** [Claude](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and its [schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) · [OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs) · [OpenAI models on Azure](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/structured-outputs) · [Gemini](https://ai.google.dev/gemini-api/docs/generate-content/structured-output)

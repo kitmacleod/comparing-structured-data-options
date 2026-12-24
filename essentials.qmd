@@ -1,0 +1,46 @@
+---
+title: "The essential parts"
+description: "Four jobs every structured data tool does, or leaves to you."
+---
+
+Every option in this guide is a mix of four jobs. Knowing which jobs a tool does, and which it leaves to you, explains most of the differences between them.
+
+| Job | Question it answers | Example |
+|---|---|---|
+| **Shape** | Which fields exist, and what type is each? | `temp_c` is a number |
+| **Rules** | Which values make sense? | `temp_c` is between -90 and 60 |
+| **Conversion** | How does text become an object, and back? | JSON to a Python object |
+| **Contract** | How do others learn the shape? | A JSON Schema file |
+
+Python's dataclasses do only the first job. Pydantic and Zod do all four. Rust and Go split them across separate libraries.
+
+## How the parts fit together
+
+```{mermaid}
+%%| fig-cap: "Outside data is checked once, at the edge. Code past that point can trust it."
+flowchart TD
+  M["Your model<br/>shape + rules"]
+  I["Outside data<br/>files, APIs, LLMs"] --> C{"Check at<br/>the edge"}
+  M --> C
+  C -->|passes| T["Typed object<br/>your code trusts it"]
+  C -->|fails| E["Clear error<br/>log, fix or retry"]
+  M --> S["JSON Schema<br/>for other teams and tools"]
+```
+
+## Three ideas worth keeping
+
+**Check at the edge, once.** Validate where data enters: a file read, an API call, a form, a model's reply. Turn it into a typed object there and pass that object around. You then don't need defensive checks in every function.
+
+**Types in the code are not checks on the data.** Python type hints, TypeScript types and dataclass annotations are read by your editor and type checker. They do nothing to a JSON file that arrives at runtime. This is the most common misunderstanding in the whole subject.
+
+**A valid shape is not a true value.** A temperature of 21.4 can pass every rule and still be wrong. Structure catches malformed data; it doesn't replace looking at the data.
+
+## The decisions that catch people out
+
+Tools differ in how they treat these, so choose on purpose:
+
+- **Conversion.** Should the text `"12.5"` become the number 12.5, or be refused? Helpful for CSVs and web forms, risky for data that should already be clean.
+- **Extra fields.** Should an unexpected field be refused, dropped or kept? Refusing finds typos early. Dropping lets a supplier add fields without breaking you.
+- **Missing or empty.** Is a field that is absent the same as one set to `null`? In JSON they are different, and tools disagree.
+
+[Options compared](compare.qmd) shows what each tool does by default.

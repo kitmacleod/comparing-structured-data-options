@@ -1,0 +1,44 @@
+---
+title: "How to get started"
+description: "A first step for each kind of user, and a path for a team."
+---
+
+**Pick one place where bad data has already hurt you, and put a check there.** Don't try to model everything first.
+
+## Your first hour
+
+1. Choose one input: a file, an API reply or a form.
+2. Take a real sample and write down its fields, types and limits.
+3. Write the model in [your language's main library](index.qmd).
+4. Feed it real data and read the failures. Some will be bad data, and some will be wrong assumptions of yours.
+5. Decide what happens on failure: stop, skip and log, or set aside for a person.
+
+## By role
+
+**Data scientist.** Check your data frame straight after loading it, with Pandera or pointblank. Five or six column rules catch most surprises. Use Pydantic or checkmate for settings files and API replies.
+
+**Data engineer.** Validate where data enters the pipeline and set failed records aside with their error messages, so one bad row doesn't stop the run. Keep schemas in version control and check changes to them in your automated tests.
+
+**Software engineer.** Generate the JSON Schema from your model as part of the build, and publish it. Refuse unknown fields on input you control. Be more forgiving with other people's APIs, which will add fields.
+
+**Building with LLMs.** Start with the smallest schema that is useful, allow `null`, and test with text where the answer is missing.
+
+## Changing a schema later
+
+| Change | Safe for others? |
+|---|---|
+| Add an optional field | Usually, unless they refuse unknown fields |
+| Add a required field | No: older data now fails |
+| Remove or rename a field | No |
+| Loosen a rule | Safe for senders, but may surprise readers |
+| Tighten a rule | No: data that used to pass now fails |
+
+For an unsafe change, support the old and new versions side by side for a while.
+
+## Before you call it done
+
+- [ ] Data is checked where it enters, not deep inside the code
+- [ ] The rules exist in one place, and other formats are generated from it
+- [ ] You have chosen what happens to extra fields, `null` and numbers sent as text
+- [ ] Error messages name the field and are logged
+- [ ] At least one test feeds in bad data and expects a failure

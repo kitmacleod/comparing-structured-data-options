@@ -1,0 +1,2 @@
+Reading(station='LHR', temp_c=12.5, status='ok', note=None)
+Expected `float` <= 60.0 - at `$.temp_c`

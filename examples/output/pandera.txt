@@ -1,0 +1,2 @@
+   column              check  failure_case  index
+0  temp_c  in_range(-90, 60)         999.0      1

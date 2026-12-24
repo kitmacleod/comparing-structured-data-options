@@ -1,0 +1,42 @@
+---
+title: "Go"
+description: "Structs and encoding/json, plus validator. Watch for zero values."
+---
+
+**Use plain structs with `encoding/json`, and always add a validation step.** On its own, Go's decoder fills missing fields with zero values and says nothing.
+
+## Getting started
+
+```bash
+go get github.com/go-playground/validator/v10
+go get github.com/google/jsonschema-go
+```
+
+```go
+{{< include examples/go/reading.go >}}
+```
+
+```go
+{{< include examples/go/main.go >}}
+```
+
+```{.default}
+{{< include examples/output/go.txt >}}
+```
+
+(`conformance` is the [comparison test](compare.qmd); leave it out of your own code.)
+
+## The zero-value trap
+
+If `temp_c` is missing and the field is a plain `float64`, you get `0`. That is a believable temperature and it passes a range check of -90 to 60.
+
+A pointer fixes it: a missing value is `nil`, and `validate:"required"` then catches it. Use pointers for any number or true/false field where zero is a real value.
+
+## What to know
+
+- **Rules sit in struct tags.** They are easy to see beside the field, but they are plain text, so a typo shows up only when the code runs.
+- **Go 1.27 has a stricter decoder.** The new `encoding/json/v2` package refuses duplicate field names, which the original accepts. Both can be told to refuse unknown fields. The original stays supported, so there is no rush to move.
+- **Google's jsonschema-go**, announced in January 2026, creates a schema from a struct and checks data against schemas. Google says it is used in the official Go SDK for MCP. It takes only a description from the struct tag, so add limits and allowed values to the schema in code.
+- That package checks decoded maps, not structs. Validate against the schema first, then decode into your struct.
+
+**Against it:** no single library does everything, and nothing warns you if you forget the validation step.

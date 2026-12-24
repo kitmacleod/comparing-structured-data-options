@@ -1,0 +1,5 @@
+Reading { station: "LHR", temp_c: 12.5, status: Ok, note: None }
+invalid type: string "12.5", expected f64 at line 1 column 35
+temp_c: greater than 60
+
+{"format":"double","maximum":60.0,"minimum":-90.0,"type":"number"}

@@ -1,0 +1,9 @@
+[
+  {"name": "valid", "json": "{\"station\":\"LHR\",\"temp_c\":12.5,\"status\":\"ok\"}"},
+  {"name": "number sent as text", "json": "{\"station\":\"LHR\",\"temp_c\":\"12.5\",\"status\":\"ok\"}"},
+  {"name": "missing field", "json": "{\"station\":\"LHR\",\"status\":\"ok\"}"},
+  {"name": "out of range", "json": "{\"station\":\"LHR\",\"temp_c\":999,\"status\":\"ok\"}"},
+  {"name": "unknown category", "json": "{\"station\":\"LHR\",\"temp_c\":12.5,\"status\":\"broken\"}"},
+  {"name": "extra field", "json": "{\"station\":\"LHR\",\"temp_c\":12.5,\"status\":\"ok\",\"temp_f\":54.5}"},
+  {"name": "null in optional field", "json": "{\"station\":\"LHR\",\"temp_c\":12.5,\"status\":\"ok\",\"note\":null}"}
+]

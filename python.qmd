@@ -1,0 +1,90 @@
+---
+title: "Python"
+description: "Pydantic for outside data, dataclasses inside, msgspec for speed, Pandera for tables."
+---
+
+**Use Pydantic for data that comes from outside, and dataclasses for data your own code creates.** Add msgspec or Pandera when you have the specific need they serve.
+
+## Pydantic: the default choice
+
+```bash
+pip install pydantic
+```
+
+```python
+{{< include examples/python/pydantic_example.py >}}
+```
+
+```{.default}
+{{< include examples/output/pydantic.txt >}}
+```
+
+It does all four jobs: shape, rules, conversion and contract. It reports every problem at once, and FastAPI and many LLM libraries accept its models directly.
+
+Three settings to know:
+
+```python
+from pydantic import BaseModel, ConfigDict
+
+class Reading(BaseModel):
+    model_config = ConfigDict(
+        strict=True,               # refuse "12.5" where a number is expected
+        extra="forbid",            # refuse unexpected fields
+        validate_assignment=True,  # check again when a field is changed
+    )
+```
+
+**Against it:** it is a dependency, and converting by default can hide problems. Older tutorials use version 1 names such as `.parse_raw()` and `.dict()`; today these are `.model_validate_json()` and `.model_dump()`.
+
+## Dataclasses: tidy, but unchecked
+
+```python
+{{< include examples/python/dataclass_example.py >}}
+```
+
+```{.default}
+{{< include examples/output/dataclass.txt >}}
+```
+
+The second line is the point: a temperature of `'warm'` was accepted. Python's own documentation says nothing in `@dataclass` examines the type you wrote, apart from two special cases.
+
+They are still a good choice for passing values around inside your code: built in, light and well understood by editors. If you already have dataclasses and need checks, keep them and wrap them:
+
+```python
+from pydantic import TypeAdapter
+
+reading = TypeAdapter(Reading).validate_python(data)  # Reading is a plain dataclass
+```
+
+That checks the types. Limits such as "between -90 and 60" still have to be added.
+
+## msgspec: when volume matters
+
+```python
+{{< include examples/python/msgspec_example.py >}}
+```
+
+```{.default}
+{{< include examples/output/msgspec.txt >}}
+```
+
+In [our small test](compare.qmd#speed) it decoded and checked records about five times faster than Pydantic, and faster than `json.loads` with no checks. It is strict by default. It stops at the first problem, and it checks only when decoding: `Reading("LHR", "warm", "x")` in your own code raises nothing.
+
+## Pandera: when the data is a table
+
+Don't loop over a data frame building a Pydantic object for each row. Describe the columns:
+
+```python
+{{< include examples/python/pandera_example.py >}}
+```
+
+```{.default}
+{{< include examples/output/pandera.txt >}}
+```
+
+You get the column, the rule, the bad value and its row.
+
+## Also worth knowing
+
+- **attrs** is the older, more flexible relative of dataclasses. Pair it with cattrs for conversion.
+- **TypedDict** puts types on plain dictionaries for your editor. Like dataclasses, it checks nothing at runtime.
