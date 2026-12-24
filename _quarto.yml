@@ -22,6 +22,14 @@ website:
         text: Options compared
       - href: get-started.qmd
         text: How to get started
+      - section: Research data
+        contents:
+          - href: tables.qmd
+            text: Tables and files
+          - href: sql.qmd
+            text: SQL
+          - href: meaning.qmd
+            text: Meaning and metadata
       - section: By language
         contents:
           - href: json-schema.qmd

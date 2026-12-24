@@ -33,7 +33,9 @@ flowchart TD
 
 **Types in the code are not checks on the data.** Python type hints, TypeScript types and dataclass annotations are read by your editor and type checker. They do nothing to a JSON file that arrives at runtime. This is the most common misunderstanding in the whole subject.
 
-**A valid shape is not a true value.** A temperature of 21.4 can pass every rule and still be wrong. Structure catches malformed data; it doesn't replace looking at the data.
+**Rules come in three sizes.** Some concern one value (a range), some compare fields in a record (the end date follows the start), and some compare rows or tables (IDs are unique, links exist). Record tools such as Pydantic and Zod handle the first two. For the third, use a [table tool](tables.qmd) or a [database](sql.qmd).
+
+**A valid shape is not a true value.** A temperature of 21.4 can pass every rule and still be wrong. Structure catches malformed data; it doesn't replace looking at the data. Nor does it say what a value [means](meaning.qmd).
 
 ## The decisions that catch people out
 

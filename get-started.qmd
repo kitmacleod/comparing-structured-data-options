@@ -15,6 +15,8 @@ description: "A first step for each kind of user, and a path for a team."
 
 ## By role
 
+**Researcher.** Write a one-page codebook, state column types when you read each file, and keep the raw file untouched. Check IDs are unique before you join or count anything.
+
 **Data scientist.** Check your data frame straight after loading it, with Pandera or pointblank. Five or six column rules catch most surprises. Use Pydantic or checkmate for settings files and API replies.
 
 **Data engineer.** Validate where data enters the pipeline and set failed records aside with their error messages, so one bad row doesn't stop the run. Keep schemas in version control and check changes to them in your automated tests.

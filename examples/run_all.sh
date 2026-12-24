@@ -11,6 +11,13 @@ tmp="$(mktemp -d)"
    uv run --no-project --with-requirements requirements.txt "${name}_example.py" > "$out/$name.txt"
  done
  uv run --no-project --with-requirements requirements.txt conformance.py > "$tmp/python.json")
+(cd research
+ run() { uv run --no-project --with-requirements requirements.txt "$@"; }
+ for name in csv_types table_schema sql_example sql_check study unique_rows agreement; do
+   run "$name.py" > "$out/$name.txt"
+ done
+ run gen-json-schema reading.linkml.yaml > "$tmp/linkml.json"
+ python3 -c 'import json, sys; print(json.dumps(json.load(open(sys.argv[1]))["$defs"]["Reading"]["properties"]["temp_c"], indent=2))' "$tmp/linkml.json" > "$out/linkml.txt")
 (cd javascript
  npm install --silent
  node example.js > "$out/zod.txt"
@@ -19,8 +26,8 @@ tmp="$(mktemp -d)"
  cargo run -q --bin example > "$out/rust.txt"
  cargo run -q --bin conformance > "$tmp/rust.json")
 (cd go
- go run . > "$out/go.txt"
- go run . conformance > "$tmp/go.json")
+ go run ./example > "$out/go.txt"
+ go run ./conformance > "$tmp/go.json")
 (cd r
  Rscript example.R > "$out/r.txt"
  Rscript conformance.R > "$tmp/r.json")

@@ -15,11 +15,13 @@ The comparison and most code samples were run on 24 December 2026, and the outpu
 | Go | 1.27.5 | validator 10.30.6, jsonschema-go 0.4.4 |
 | R | 4.3.3 | jsonlite, checkmate |
 
+The research examples used Python with DuckDB 2.0.1, frictionless 5.21.0, LinkML 1.12.2, pandas 3.1.2, PyArrow 27.0.0 and scikit-learn 1.10.0.
+
 ## What wasn't run
 
-- **The LLM example** was not sent to a live API. We checked only that it loads with version 2.25.0 of the `anthropic` package, and how that package rewrites the schema.
+- **The LLM example** was not sent to a live API. We checked only that it loads with version 2.25.0 of the `anthropic` package, and how that package rewrites the schema. The Ollama and Outlines notes come from their documentation, and the quote-checking snippet is a sketch.
 - **pointblank, S7, jsonvalidate and ellmer** snippets come from their documentation.
-- Remarks on attrs, TypeBox, ArkType, Ajv, Instructor, the Vercel AI SDK, OpenAPI, Protocol Buffers, Avro, Parquet and Arrow are general knowledge, not tested here.
+- Remarks on attrs, TypeBox, ArkType, Ajv, Instructor, the Vercel AI SDK, OpenAPI, Protocol Buffers, Avro, Arrow, SQLite, PostgreSQL, dbt, DataCite, UCUM and the health and biology vocabularies are general knowledge, not tested here.
 
 ## Run it yourself
 
@@ -41,10 +43,14 @@ The speed figures are the best of seven runs (one for jsonschema) on a cloud mac
 
 **R:** [ellmer structured data](https://cloud.r-project.org/web/packages/ellmer/vignettes/structured-data.html) · [S7 classes](https://search.r-project.org/CRAN/packages/S7/vignettes/classes-objects.html) · [jsonvalidate](https://docs.ropensci.org/jsonvalidate/articles/jsonvalidate.html) · [pointblank](https://rstudio.github.io/pointblank/reference/index.html)
 
+**Tables and SQL:** [Table Schema](https://specs.frictionlessdata.io/table-schema/) · [frictionless for R](https://docs.ropensci.org/frictionless/articles/table-schema.html) · [DuckDB constraints](https://duckdb.org/docs/2.0/sql/constraints.html)
+
+**Meaning and metadata:** [LinkML](https://linkml.io/) · [Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) · [CF conventions, from CEDA](https://help.ceda.ac.uk/article/4507-the-cf-metadata-convention)
+
 **JavaScript:** [Zod and JSON Schema](https://zod.dev/json-schema) · [Standard Schema](https://github.com/standard-schema/standard-schema)
 
 **Rust:** [schemars](https://docs.rs/schemars/1.2.3) · [garde](https://docs.rs/garde)
 
 **Go:** [Go 1.27 release notes](https://go.dev/doc/go1.27) · [jsonschema-go announcement](https://opensource.googleblog.com/2026/01/a-json-schema-package-for-go.html) · [jsonschema-go reference](https://pkg.go.dev/github.com/google/jsonschema-go/jsonschema)
 
-**LLM APIs:** [Claude](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and its [schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) · [OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs) · [OpenAI models on Azure](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/structured-outputs) · [Gemini](https://ai.google.dev/gemini-api/docs/generate-content/structured-output)
+**LLM APIs:** [Claude](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and its [schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) · [OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs) · [OpenAI models on Azure](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/structured-outputs) · [Ollama](https://docs.ollama.com/capabilities/structured-outputs) · [Outlines](https://github.com/dottxt-ai/outlines) · [constrained decoding preprint](https://arxiv.org/pdf/2609.23742) · [Gemini](https://ai.google.dev/gemini-api/docs/generate-content/structured-output)

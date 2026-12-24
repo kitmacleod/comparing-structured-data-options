@@ -1,0 +1,6 @@
+{
+  "description": "Air temperature two metres above ground",
+  "maximum": 60,
+  "minimum": -90,
+  "type": "number"
+}

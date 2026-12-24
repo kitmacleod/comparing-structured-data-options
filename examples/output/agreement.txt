@@ -1,0 +1,3 @@
+Agreement: 9/10
+Cohen's kappa: 0.74
+Document 5: person said suspect, model said ok

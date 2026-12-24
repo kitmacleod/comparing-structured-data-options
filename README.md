@@ -1,6 +1,6 @@
 # Comparing structured data options
 
-A practical guide to describing, checking and exchanging structured data: JSON Schema, Pydantic, dataclasses, Zod, serde, Go structs, R packages, and structured outputs from LLMs. It is written for data scientists, data engineers and software engineers.
+A practical guide to describing, checking and exchanging structured data: JSON Schema, Pydantic, dataclasses, Zod, serde, Go structs, R packages, SQL, research metadata, and structured outputs from LLMs. It is written for researchers, data scientists, data engineers and software engineers.
 
 The guide is a [Quarto](https://quarto.org) website. Start at [`index.qmd`](index.qmd), or preview it locally:
 

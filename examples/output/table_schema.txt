@@ -1,0 +1,2 @@
+4 site_id Row at position "4" has unique constraint violation in field "site_id" at position "1": the same as in the row at position 3
+4 None Row at position "4" violates the primary key: the same as in the row at position 3

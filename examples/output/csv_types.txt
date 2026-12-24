@@ -1,0 +1,13 @@
+   site_id country     visited  temp_c
+0        7     NaN  2026-03-01    21.4
+1       12      GB  2026-03-02  -999.0
+2       12      GB  2026-03-03     9.8
+  site_id country    visited  temp_c
+0     007      NA 2026-03-01    21.4
+1     012      GB 2026-03-02     NaN
+2     012      GB 2026-03-03     9.8
+site_id            string
+country            string
+visited    datetime64[us]
+temp_c            float64
+dtype: object

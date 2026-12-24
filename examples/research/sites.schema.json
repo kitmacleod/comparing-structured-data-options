@@ -1,0 +1,11 @@
+{
+  "fields": [
+    { "name": "site_id", "type": "string", "constraints": { "required": true, "unique": true } },
+    { "name": "country", "type": "string", "description": "ISO 3166 two-letter code" },
+    { "name": "visited", "type": "date" },
+    { "name": "temp_c", "type": "number", "description": "Air temperature in Celsius",
+      "constraints": { "minimum": -90, "maximum": 60 } }
+  ],
+  "missingValues": ["", "-999"],
+  "primaryKey": "site_id"
+}

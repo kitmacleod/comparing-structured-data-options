@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+
+	"reading"
 )
 
 // plainReading is the struct most people write first: no pointer, no checks.
@@ -14,7 +16,7 @@ type plainReading struct {
 	Note    string  `json:"note,omitempty"`
 }
 
-func conformance() {
+func main() {
 	data, err := os.ReadFile("../cases.json")
 	if err != nil {
 		panic(err)
@@ -30,7 +32,7 @@ func conformance() {
 		if json.Unmarshal([]byte(c.JSON), &p) == nil {
 			plain[c.Name] = p
 		}
-		if r, err := Parse([]byte(c.JSON)); err == nil {
+		if r, err := reading.Parse([]byte(c.JSON)); err == nil {
 			checked[c.Name] = r
 		}
 	}

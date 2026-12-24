@@ -1,6 +1,6 @@
 ---
 title: "Structured data options: a practical guide"
-description: "Which tool to use to describe, check and exchange structured data, in Python, R, JavaScript, Rust and Go."
+description: "Which tool to use to describe, check and exchange structured data, in Python, R, SQL, JavaScript, Rust and Go."
 date: 2026-12-24
 ---
 
@@ -13,6 +13,7 @@ date: 2026-12-24
 | [JavaScript or TypeScript](javascript.qmd) | Zod | Browser bundle size matters (Zod Mini or Valibot) |
 | [Rust](rust.qmd) | serde | You need rules on values (add garde) or a published schema (add schemars) |
 | [Go](go.qmd) | Structs with `encoding/json` plus validator | You need a published schema (jsonschema-go) |
+| [SQL](sql.qmd) | DuckDB with table constraints | Several people write at once (PostgreSQL) |
 | [Several languages at once](json-schema.qmd) | JSON Schema | One language owns the data: write the model there and export the schema |
 
 ## Why bother?
@@ -32,12 +33,16 @@ A written-down structure gives you:
 - **Editor help.** Autocomplete and type checking come from the same definition.
 - **A shared contract.** Other teams, services and languages can check against it.
 - **More dependable LLM output.** The same definition tells a model which fields to return.
+- **Reuse.** Someone else, or you in three years, can tell what the data is.
 
 It costs some upfront work, and changes to the shape need care once others depend on it. For a one-off script on data you made yourself, skip it.
 
 ## Where to go next
 
+- **Researcher:** read [tables and files](tables.qmd), then [meaning and metadata](meaning.qmd). If you extract data with an LLM, read [using an LLM as a research instrument](llm.qmd#using-an-llm-as-a-research-instrument).
 - **Data scientist:** read [the essential parts](essentials.qmd), then [Python](python.qmd) or [R](r.qmd).
 - **Data engineer:** go to [options compared](compare.qmd), then [JSON Schema](json-schema.qmd).
 - **Software engineer:** go to your language's page, then [structured outputs from LLMs](llm.qmd) if you build with them.
 - **Everyone:** [how to get started](get-started.qmd) has a first step you can take today.
+
+This guide leaves out Java, C++ and MATLAB. Julia users can follow the same advice: [JSON.jl](https://juliaio.github.io/JSON.jl/dev/reading) is the usual starting point for reading JSON, and JSON Schema works as the shared contract.

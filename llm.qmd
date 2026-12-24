@@ -44,6 +44,46 @@ Checked on 24 December 2026. These limits change often, so check your provider's
 - **Handle the exceptions.** A refusal or a reply cut off by the length limit may not match your schema. Check why the reply stopped before using it.
 - **Check the facts separately.** A perfectly shaped answer can still be wrong.
 
+## Using an LLM as a research instrument
+
+If extracted data feeds an analysis, the model is a measuring instrument and needs the same care as any other. **A schema guarantees the form of the answer, not its accuracy.** In one small study of five local models, forcing the format made every reply structurally valid, yet the smallest model still got about 6% of the content wrong. (It is a [single-author preprint](https://arxiv.org/pdf/2609.23742) with 14 tasks, so treat the figure as an illustration.)
+
+**1. Check a sample against people.** Have someone code a random sample without seeing the model's answers, then compare:
+
+```python
+{{< include examples/research/agreement.py >}}
+```
+
+```{.default}
+{{< include examples/output/agreement.txt >}}
+```
+
+Cohen's kappa allows for agreement by chance, which matters when one category is common. These ten rows show the method; a real check needs many more. Report agreement for each field, since some are harder than others. Read the disagreements too, because they may show that your categories are unclear.
+
+**2. Ask for the evidence.** Add a field for the exact words that support each answer, then test in code that the quote really appears in the source:
+
+```python
+class Extracted(BaseModel):
+    temp_c: float | None = Field(description="Air temperature in Celsius, null if not given")
+    quote: str | None = Field(description="Exact words from the text that give the temperature")
+
+if result.quote and result.quote not in source_text:
+    flag_for_review(result)
+```
+
+**3. Record how each answer was made.** Save the full model name, the prompt, the schema version, the date and the raw reply. Hosted models are changed and retired, so you may not be able to repeat a run exactly.
+
+**4. Fix the method first.** Settle the schema and prompt on a small development set, then measure accuracy on documents you haven't used.
+
+### Sensitive data and local models
+
+Interview transcripts and patient records may not be allowed to leave your institution. Local models can follow a schema too:
+
+- **Ollama** takes a JSON Schema in its `format` setting, so `Reading.model_json_schema()` works directly.
+- **Outlines** is a Python library that restricts a model's output to a type, a Pydantic model or a pattern. It runs with transformers, llama.cpp and vLLM.
+
+Smaller local models make more mistakes of substance, so step 1 matters even more. Check your ethics approval and data agreement before sending anything to a hosted service.
+
 ## Other routes
 
 - **R:** ellmer's `chat_structured()`, shown on the [R page](r.qmd).

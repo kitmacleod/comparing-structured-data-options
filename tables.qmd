@@ -1,0 +1,82 @@
+---
+title: "Tables and files"
+description: "CSV forgets your types. State them when you read, store Parquet, and share a schema beside the file."
+---
+
+**Most research data is a table in a file, and the most common file format, CSV, records no types at all.** Every program that opens one has to guess. Three habits fix most of the trouble: state the types when you read, keep a typed copy in Parquet, and publish a small schema with the CSV.
+
+## What guessing does
+
+Here is a small, ordinary file. `NA` is the country code for Namibia, and `-999` means the thermometer failed.
+
+```{.default}
+{{< include examples/research/sites.csv >}}
+```
+
+```python
+{{< include examples/research/csv_types.py >}}
+```
+
+```{.default}
+{{< include examples/output/csv_types.txt >}}
+```
+
+In the first table, site `007` became 7, Namibia became a missing value, and a failed sensor became -999 degrees. No error was raised. The second table is right because the code said what each column was.
+
+R has the same problem and the same cure: state the types with `colClasses` in `read.csv()` or `col_types` in readr.
+
+## Which format?
+
+| Format | Keeps types? | Good for | Watch out for |
+|---|---|---|---|
+| **CSV** | No | Sharing with anyone, small tables, long-term archiving | Guessed types, codes for missing values, text encoding |
+| **Parquet** | Yes | Analysis, large tables, moving between Python, R and SQL | Not readable in a text editor |
+| **Excel** | Partly | Data entry by people | Altering dates and long numbers; colour used as data |
+| **JSON** | Partly | Nested records | Bulky for tables; no date type |
+| **NetCDF, HDF5, Zarr** | Yes | Grids and arrays, such as climate or imaging data | Need their own tools |
+
+A format's types are not rules. Parquet will store 999 degrees as a perfectly good number, so you still need a check.
+
+## Describe a CSV with Table Schema
+
+Table Schema is a small JSON file that sits beside a CSV and says what its columns mean. It is to tables what JSON Schema is to records, and belongs to the Frictionless Data family of standards.
+
+```json
+{{< include examples/research/sites.schema.json >}}
+```
+
+```python
+{{< include examples/research/table_schema.py >}}
+```
+
+```{.default}
+{{< include examples/output/table_schema.txt >}}
+```
+
+It found the repeated site, and it treated `-999` as missing, not as a temperature.
+
+Support varies. The R package frictionless uses the column types and missing-value codes when it reads a file, but ignores most constraints and all keys. In R, pair it with pointblank for the checking.
+
+## Rules that span rows
+
+Checking each value isn't enough for a table. Ask these too:
+
+- **Is each record unique?** Say which columns identify a row.
+- **Is anything missing altogether?** Compare the number of rows, sites or dates with what you expect.
+- **Do linked tables match?** Every site in the readings should exist in the list of sites.
+
+```python
+{{< include examples/research/unique_rows.py >}}
+```
+
+```{.default}
+{{< include examples/output/unique_rows.txt >}}
+```
+
+If your data lives in several linked tables, a [database](sql.qmd) enforces all of this for you.
+
+## A layout that lasts
+
+1. **Raw:** the file exactly as you received it, never edited.
+2. **Checked:** typed and validated, saved as Parquet by a script.
+3. **Shared:** CSV plus its schema and a [codebook](meaning.qmd), for other people.

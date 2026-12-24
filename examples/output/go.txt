@@ -1,4 +1,4 @@
-LHR 12.5 ok <nil>
+LHR 12.5 ok
 Key: 'Reading.TempC' Error:Field validation for 'TempC' failed on the 'lte' tag
 Key: 'Reading.Status' Error:Field validation for 'Status' failed on the 'oneof' tag
 required: [station temp_c status]

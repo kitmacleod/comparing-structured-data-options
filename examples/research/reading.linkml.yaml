@@ -1,0 +1,29 @@
+id: https://example.org/weather
+name: weather
+prefixes:
+  linkml: https://w3id.org/linkml/
+imports: [linkml:types]
+default_range: string
+
+classes:
+  Reading:
+    attributes:
+      station:
+        required: true
+        description: Station code
+      temp_c:
+        range: float
+        required: true
+        description: Air temperature two metres above ground
+        minimum_value: -90
+        maximum_value: 60
+        unit: { ucum_code: Cel }
+      status:
+        range: Status
+        required: true
+
+enums:
+  Status:
+    permissible_values:
+      ok: { description: Sensor passed its daily check }
+      suspect: { description: Sensor failed its check or was not checked }

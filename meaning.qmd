@@ -1,0 +1,81 @@
+---
+title: "Meaning and metadata"
+description: "Units, codebooks, vocabularies and missing data: what a type can't tell you."
+---
+
+**A schema can say that `temp_c` is a number between -90 and 60. It can't say how the temperature was measured, at what height, or why some are missing.** Research data is reused by people who can't ask you, so write that down in a form that tools can read as well.
+
+## What to record for every column
+
+This is a codebook, also called a data dictionary. Six things cover most needs:
+
+| Record | Example |
+|---|---|
+| Name and plain description | `temp_c`: air temperature two metres above ground |
+| Type and allowed values | Number, -90 to 60 |
+| Unit | Degrees Celsius |
+| What each code means | `suspect`: sensor failed its daily check |
+| How missing values are marked, and why they occur | Empty: sensor offline |
+| Source | Station log, downloaded 1 March 2026 |
+
+If you do only one thing from this page, do this. A spreadsheet or Markdown table is enough to start.
+
+## Missing is not one thing
+
+"Not asked", "refused", "below the detection limit" and "sensor broken" lead to different analyses. An empty cell merges them all.
+
+Use an empty value for the measurement and put the reason in a second column, such as `temp_c_missing_reason`, with a fixed list of choices. Avoid codes like `-999` in number columns: sooner or later one gets averaged.
+
+## Units
+
+Put the unit in the column name (`temp_c`, `mass_kg`) as well as the codebook. It is crude and it works. For a formal code, UCUM is a widely used standard for writing units.
+
+## Shared vocabularies
+
+Where your field has agreed terms, use them in place of your own. That is what lets two datasets be joined later:
+
+- **Countries, dates and languages:** ISO codes.
+- **Climate and forecasting:** the CF conventions, which standardise names and units in NetCDF files.
+- **Health and biology:** established lists such as SNOMED CT or the Gene Ontology.
+
+## LinkML: write once, generate the rest
+
+LinkML is a schema language that came out of research data work. You describe your data in YAML, including meanings and units, and generate the formats other people need.
+
+```yaml
+{{< include examples/research/reading.linkml.yaml >}}
+```
+
+```bash
+pip install linkml
+gen-json-schema reading.linkml.yaml
+gen-pydantic reading.linkml.yaml
+gen-sqltables reading.linkml.yaml
+```
+
+All three commands worked on this file. This is `temp_c` in the JSON Schema it produced:
+
+```json
+{{< include examples/output/linkml.txt >}}
+```
+
+The unit has gone, because JSON Schema has no place for one. The Pydantic version kept it. **Generated formats can lose meaning, so keep and share the LinkML file itself.**
+
+It is worth the effort for a dataset shared by several groups or kept for years. For one project, a Pydantic model and a codebook are enough.
+
+## Making a dataset findable
+
+These describe a whole dataset, not its rows: title, authors, licence, columns.
+
+| Standard | Use it for |
+|---|---|
+| **schema.org Dataset** | Letting search engines find a dataset's web page |
+| **Croissant** | Machine learning datasets; it builds on schema.org |
+| **Data Package** | A folder of CSVs with their Table Schemas |
+| **DataCite** | The record behind a dataset's DOI, usually filled in through your repository |
+
+You may meet the term **FAIR**: findable, accessible, interoperable, reusable. Schemas and codebooks do most of the work for the last two.
+
+## Versions
+
+Give the schema a version number and record which version each dataset was checked against. When a definition changes, such as a new category, results from before and after may not be comparable, and the version is how a reader can tell.

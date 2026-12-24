@@ -84,6 +84,24 @@ Don't loop over a data frame building a Pydantic object for each row. Describe t
 
 You get the column, the rule, the bad value and its row.
 
+## Rules across fields, and records inside records
+
+Real data has dates that must be in order and lists of smaller records. Pydantic handles both:
+
+```python
+{{< include examples/research/study.py >}}
+```
+
+```{.default}
+{{< include examples/output/study.txt >}}
+```
+
+- `model_validator` compares fields with each other.
+- Problems inside a list are reported with their position: `('visits', 1, 'temp_c')` is the second visit.
+- `AwareDatetime` refuses a time with no time zone. Use it whenever data comes from more than one place.
+
+For rules across rows, such as unique IDs, see [tables and files](tables.qmd#rules-that-span-rows).
+
 ## Also worth knowing
 
 - **attrs** is the older, more flexible relative of dataclasses. Pair it with cattrs for conversion.

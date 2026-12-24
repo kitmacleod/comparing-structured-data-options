@@ -1,0 +1,5 @@
+good: accepted
+same site and time: Constraint Error: Duplicate key "site_id: 007, taken_at: 2026-03-01 12:00:00" violates unique constraint.
+too hot: Constraint Error: CHECK constraint failed on table "reading" with expression CHECK((temp_c BETWEEN -90 AND 60))
+unknown site: Constraint Error: Violates foreign key constraint because key "site_id: 999" does not exist in the referenced table
+no temperature: accepted

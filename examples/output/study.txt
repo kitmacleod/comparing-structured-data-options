@@ -1,0 +1,3 @@
+() Value error, ends must not be before starts
+('visits', 1, 'taken_at') Input should have timezone info
+('visits', 1, 'temp_c') Input should be less than or equal to 60

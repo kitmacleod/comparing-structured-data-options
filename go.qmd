@@ -17,14 +17,12 @@ go get github.com/google/jsonschema-go
 ```
 
 ```go
-{{< include examples/go/main.go >}}
+{{< include examples/go/example/main.go >}}
 ```
 
 ```{.default}
 {{< include examples/output/go.txt >}}
 ```
-
-(`conformance` is the [comparison test](compare.qmd); leave it out of your own code.)
 
 ## The zero-value trap
 

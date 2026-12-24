@@ -36,6 +36,9 @@ These are the results for the definitions in this guide, with extra strictness l
 | **Zod** | JS/TS | One definition gives you the checks and the TypeScript type | Larger download than its rivals in a browser |
 | **serde** | Rust | The compiler enforces the shape once data is in | Rules on values need another crate |
 | **Structs + validator** | Go | Built-in decoding, rules sit beside the fields | Rules are text in tags, so typos surface only when the code runs |
+| **SQL constraints** | SQL | Uniqueness and links between tables; rules hold for every program | Tables only; one error at a time |
+| **Table Schema** | Any | Describing a CSV for other people | Tools enforce different amounts of it |
+| **LinkML** | Any | One source for JSON Schema, Pydantic and SQL, with units and meanings | Another language to learn; some formats lose detail |
 
 ## Speed
 

@@ -1,0 +1,62 @@
+---
+title: "SQL"
+description: "Databases enforce types, ranges, uniqueness and links. DuckDB brings that to a single file."
+---
+
+**If your data is several linked tables, a database gives you structure that the other tools can't: rules that hold between rows and between tables.** You don't need a server. DuckDB and SQLite each run from a single file.
+
+## Rules in the table itself
+
+```sql
+{{< include examples/research/sql_rules.sql >}}
+```
+
+| Rule | What it guarantees |
+|---|---|
+| Column type | Every value is a number, date or text as declared |
+| `NOT NULL` | The value is present |
+| `CHECK` | The value is in range, or one of a list |
+| `PRIMARY KEY`, `UNIQUE` | No duplicates |
+| `REFERENCES` | The linked record exists |
+
+These rules hold whichever script or person adds the data.
+
+## What it catches
+
+```python
+{{< include examples/research/sql_example.py >}}
+```
+
+```{.default}
+{{< include examples/output/sql_example.txt >}}
+```
+
+Look at the last line. **A missing value passes a `CHECK`**, because SQL treats a comparison with nothing as "unknown", and only "false" is refused. Here that is intended: a suspect sensor may have no temperature. If a value must be present, add `NOT NULL`.
+
+## Querying files directly
+
+DuckDB can also read CSV and Parquet files without loading them first, which makes it handy for checking a file you have just been sent. State the types, for the reasons on the [tables page](tables.qmd).
+
+```python
+{{< include examples/research/sql_check.py >}}
+```
+
+```{.default}
+{{< include examples/output/sql_check.txt >}}
+```
+
+A useful pattern is to write each check as a query that should return no rows. The testing feature in dbt, a tool for managing SQL pipelines, works this way.
+
+## Which database?
+
+| Choose | When |
+|---|---|
+| **DuckDB** | You analyse data on your own machine |
+| **SQLite** | You need a small, long-lived file that many programs can open. Create tables as `STRICT`, or it won't enforce column types, and switch on foreign keys |
+| **PostgreSQL** | Several people or programs write at the same time |
+
+## Pluses and minuses
+
+**For:** the strongest guarantees in this guide, one place for the rules, and a language most data people know.
+
+**Against:** it suits tables, not deeply nested records. You get one error at a time, so check a messy file with Pandera or pointblank before loading it. Constraints also slow down large loads.
