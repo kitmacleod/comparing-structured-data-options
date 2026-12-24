@@ -63,6 +63,48 @@ The unit has gone, because JSON Schema has no place for one. The Pydantic versio
 
 It is worth the effort for a dataset shared by several groups or kept for years. For one project, a Pydantic model and a codebook are enough.
 
+## RDF, OWL and knowledge graphs
+
+RDF is a way of writing data as simple statements, such as "reading 1 – has station – LHR", where each thing and each relationship has a web address as its name. Two datasets that use the same addresses can be joined without a mapping. A **knowledge graph** is a network of such facts, and RDF is one of the two main ways to build one. OWL adds formal definitions that software can reason with, such as "every weather station is a place".
+
+**Where they have caught on, and where they haven't:**
+
+| Area | Uptake |
+|---|---|
+| Health and biology | Strong. SNOMED CT and the Gene Ontology are major shared resources, and the UniProt protein database is published as RDF, with over 168 billion statements |
+| Open knowledge | Strong. Wikidata can be queried as RDF by anyone |
+| Web pages | Wide but shallow. About 6 in 10 websites use JSON-LD, mostly simple labels that help search engines |
+| Company knowledge graphs | Mixed. Many use *property graphs*, a different model, which gained its own ISO query language, GQL, in 2024 |
+| Everyday data analysis and software | Low. Most teams use tables, JSON and the tools elsewhere in this guide |
+
+The last two rows are our judgement; we found no reliable figures.
+
+A [2021 review of the field](https://cacm.acm.org/research/a-review-of-the-semantic-web-field) gives reasons that still ring true: good ontologies cost a lot to build and maintain, and newcomers face many competing approaches with tools that don't work well together.
+
+**Use RDF when** you are joining data from many independent sources, your field already has a strong ontology, or you are publishing for others to link to. **Look elsewhere when** one team owns the data and the questions are known.
+
+### OWL does not check for missing data
+
+This catches many newcomers. Suppose you define in OWL that every reading has a status, and then add one without. That isn't an error: OWL assumes the status exists and hasn't been stated yet. It can spot contradictions, but not gaps. That suits open-ended knowledge, but not quality control. **SHACL** is the RDF tool for checking, and does the job that JSON Schema does for JSON.
+
+LinkML can generate the SHACL rules from the same file as above:
+
+```bash
+gen-shacl reading.linkml.yaml > shapes.ttl
+```
+
+This reading, in RDF, is too hot and has no status:
+
+```turtle
+{{< include examples/research/reading.ttl >}}
+```
+
+```{.default}
+{{< include examples/output/shacl.txt >}}
+```
+
+Both problems were found: `temp_c` is over its maximum, and `status` has fewer values than the one required. So a group can keep a knowledge graph in RDF while colleagues use Pydantic or SQL, with one LinkML file keeping them in step.
+
 ## Making a dataset findable
 
 These describe a whole dataset, not its rows: title, authors, licence, columns.

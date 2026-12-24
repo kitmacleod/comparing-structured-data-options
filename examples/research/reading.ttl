@@ -1,0 +1,6 @@
+@prefix w: <https://example.org/weather/> .
+@prefix ex: <https://example.org/data/> .
+
+ex:reading1 a w:Reading ;
+    w:station "LHR" ;
+    w:temp_c "999"^^<http://www.w3.org/2001/XMLSchema#float> .

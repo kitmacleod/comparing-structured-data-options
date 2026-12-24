@@ -15,7 +15,7 @@ The comparison and most code samples were run on 24 December 2026, and the outpu
 | Go | 1.27.5 | validator 10.30.6, jsonschema-go 0.4.4 |
 | R | 4.3.3 | jsonlite, checkmate |
 
-The research examples used Python with DuckDB 2.0.1, frictionless 5.21.0, LinkML 1.12.2, pandas 3.1.2, PyArrow 27.0.0 and scikit-learn 1.10.0.
+The research examples used Python with DuckDB 2.0.1, frictionless 5.21.0, LinkML 1.12.2, pandas 3.1.2, PyArrow 27.0.0, pySHACL 0.40.2 and scikit-learn 1.10.0.
 
 ## What wasn't run
 
@@ -45,7 +45,7 @@ The speed figures are the best of seven runs (one for jsonschema) on a cloud mac
 
 **Tables and SQL:** [Table Schema](https://specs.frictionlessdata.io/table-schema/) · [frictionless for R](https://docs.ropensci.org/frictionless/articles/table-schema.html) · [DuckDB constraints](https://duckdb.org/docs/2.0/sql/constraints.html) · [DuckDB and SQLite files](https://duckdb.org/docs/2.0/core_extensions/sqlite)
 
-**Meaning and metadata:** [LinkML](https://linkml.io/) · [Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) · [CF conventions, from CEDA](https://help.ceda.ac.uk/article/4507-the-cf-metadata-convention)
+**Meaning and metadata:** [LinkML](https://linkml.io/) · [review of the semantic web field](https://cacm.acm.org/research/a-review-of-the-semantic-web-field) · [JSON-LD usage, W3Techs, 24 December 2026](https://w3techs.com/technologies/overview/structured_data) · [life science knowledge graphs](https://pmc.ncbi.nlm.nih.gov/articles/PMC12083453/) · [GQL](https://en.wikipedia.org/wiki/Graph_Query_Language) · [Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) · [CF conventions, from CEDA](https://help.ceda.ac.uk/article/4507-the-cf-metadata-convention)
 
 **JavaScript:** [Zod and JSON Schema](https://zod.dev/json-schema) · [Standard Schema](https://github.com/standard-schema/standard-schema)
 

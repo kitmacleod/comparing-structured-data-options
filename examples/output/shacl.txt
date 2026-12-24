@@ -1,0 +1,3 @@
+Passes: False
+status MinCountConstraintComponent
+temp_c MaxInclusiveConstraintComponent
