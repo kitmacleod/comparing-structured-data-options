@@ -1,6 +1,8 @@
 ---
 title: "Python"
+pagetitle: "Pydantic vs dataclasses vs msgspec vs Pandera in Python"
 description: "Pydantic for outside data, dataclasses inside, msgspec for speed, Pandera for tables."
+description-meta: "When to use Pydantic, dataclasses, msgspec or Pandera for structured data in Python, with tested examples."
 ---
 
 **Use Pydantic for data that comes from outside, and dataclasses for data your own code creates.** Add msgspec or Pandera when you have the specific need they serve.

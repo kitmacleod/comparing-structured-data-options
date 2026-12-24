@@ -1,6 +1,8 @@
 ---
 title: "R"
+pagetitle: "Data validation in R: checkmate, pointblank, S7 and ellmer"
 description: "jsonlite and checkmate for records, pointblank for tables, S7 for classes, ellmer for LLMs."
+description-meta: "R options for structured data: jsonlite and checkmate for records, pointblank for tables, S7 for classes and ellmer for LLMs."
 ---
 
 **R has no single equivalent of Pydantic, so you combine small packages.** For most work, read JSON with jsonlite and check it with a short checkmate function.

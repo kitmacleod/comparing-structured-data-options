@@ -1,6 +1,8 @@
 ---
 title: "The essential parts"
+pagetitle: "Schemas and data validation explained: the essential parts"
 description: "Four jobs every structured data tool does, or leaves to you."
+description-meta: "The four jobs of every structured data tool: shape, rules, conversion and contract, and why type hints alone do not check your data."
 ---
 
 Every option in this guide is a mix of four jobs. Knowing which jobs a tool does, and which it leaves to you, explains most of the differences between them.

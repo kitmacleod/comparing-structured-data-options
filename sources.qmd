@@ -1,6 +1,8 @@
 ---
 title: "Sources and testing"
+pagetitle: "Sources, versions and test method"
 description: "What was run, with which versions, and where the facts came from."
+description-meta: "Which library versions were tested, what was not run, how to rerun every example, and the sources behind the guide."
 ---
 
 The comparison and most code samples were run on 24 December 2026, and the output shown is what they printed.

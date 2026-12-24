@@ -1,6 +1,8 @@
 ---
 title: "Tables and files"
+pagetitle: "CSV, Parquet and Table Schema: keeping data types"
 description: "CSV forgets your types. State them when you read, store Parquet, and share a schema beside the file."
+description-meta: "CSV files record no data types, so tools guess. See what goes wrong in Python, R and SQL, and how to fix it with Parquet and Table Schema."
 ---
 
 **Most research data is a table in a file, and the most common file format, CSV, records no types at all.** Every program that opens one has to guess. Three habits fix most of the trouble: state the types when you read, keep a typed copy in Parquet, and publish a small schema with the CSV.

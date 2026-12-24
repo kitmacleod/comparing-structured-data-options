@@ -1,6 +1,8 @@
 ---
 title: "Structured outputs from LLMs"
+pagetitle: "LLM structured outputs with JSON Schema, Pydantic and Zod"
 description: "Send a schema, get matching JSON back, and still validate it."
+description-meta: "Get reliable structured data from Claude, OpenAI and Gemini models, what each API supports, and how to use LLM extraction in research."
 ---
 
 **The main LLM APIs can now follow a JSON Schema, and their Python and TypeScript SDKs accept Pydantic or Zod models directly.** The definition you wrote for your data can be the one you send to the model.

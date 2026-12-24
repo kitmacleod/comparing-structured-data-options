@@ -1,6 +1,8 @@
 ---
 title: "How to get started"
+pagetitle: "How to start validating data: first steps by role"
 description: "A first step for each kind of user, and a path for a team."
+description-meta: "A first hour with data validation, with advice for researchers, data scientists, engineers and notebook users, in Python and R."
 ---
 
 **Pick one place where bad data has already hurt you, and put a check there.** Don't try to model everything first.

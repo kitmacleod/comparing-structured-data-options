@@ -1,6 +1,8 @@
 ---
 title: "Options compared"
+pagetitle: "Pydantic vs dataclasses vs Zod vs JSON Schema: 12 options tested"
 description: "Strengths, weaknesses, and how twelve setups treat the same bad data."
+description-meta: "Twelve setups in five languages given the same bad data: which reject it, which let it through, and the strengths and weaknesses of each."
 ---
 
 Validation libraries mostly agree on wrong types, missing fields and bad values. They disagree on extra fields, `null`, and whether to convert text to numbers. Those defaults are what bite when data moves between languages.

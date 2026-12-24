@@ -1,7 +1,23 @@
 ---
 title: "Structured data options: a practical guide"
+pagetitle: "Structured data options compared: Pydantic, Zod, JSON Schema and more"
 description: "Which tool to use to describe, check and exchange structured data, in Python, R, SQL, JavaScript, Rust and Go."
 date: 2026-12-24
+description-meta: "Compare Pydantic, dataclasses, Zod, serde, Go structs, R packages, SQL and JSON Schema: what each is good at, and how to choose."
+include-in-header:
+  - text: |
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Structured data options: a practical guide",
+        "description": "Compare Pydantic, dataclasses, Zod, serde, Go structs, R packages, SQL and JSON Schema: what each is good at, and how to choose.",
+        "url": "https://kitmacleod.github.io/comparing-structured-data-options/",
+        "image": "https://kitmacleod.github.io/comparing-structured-data-options/images/social-card.png",
+        "inLanguage": "en-GB",
+        "datePublished": "2026-12-24"
+      }
+      </script>
 ---
 
 **Define the shape of your data once, in your own language's main library, and check data against it wherever it enters your code.** Use JSON Schema when that shape has to cross into another language, team or LLM.

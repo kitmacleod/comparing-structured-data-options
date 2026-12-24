@@ -1,6 +1,8 @@
 ---
 title: "Meaning and metadata"
+pagetitle: "Research data metadata: codebooks, LinkML, RDF and SHACL"
 description: "Units, codebooks, vocabularies and missing data: what a type can't tell you."
+description-meta: "How to record units, codes and missing data, when to use LinkML, and where RDF, OWL, SHACL and knowledge graphs fit."
 ---
 
 **A schema can say that `temp_c` is a number between -90 and 60. It can't say how the temperature was measured, at what height, or why some are missing.** Research data is reused by people who can't ask you, so write that down in a form that tools can read as well.

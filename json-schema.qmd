@@ -1,6 +1,8 @@
 ---
 title: "JSON Schema"
+pagetitle: "JSON Schema guide: when to use it and how to generate it"
 description: "The shared contract that every language can read."
+description-meta: "What JSON Schema is, how to generate it from Pydantic, Zod, Rust or Go, how to validate against it, and its limits."
 ---
 
 **JSON Schema is the common language between all the other tools.** It is a JSON document that describes other JSON documents. Use it when data crosses between languages, teams or organisations.

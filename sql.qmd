@@ -1,6 +1,8 @@
 ---
 title: "SQL"
+pagetitle: "SQL constraints for data validation, with DuckDB and SQLite"
 description: "Databases enforce types, ranges, uniqueness and links. DuckDB brings that to a single file."
+description-meta: "Use CHECK, UNIQUE, NOT NULL and foreign keys to keep data valid, and choose between DuckDB, SQLite and PostgreSQL."
 ---
 
 **If your data is several linked tables, a database gives you structure that the other tools can't: rules that hold between rows and between tables.** You don't need a server. DuckDB and SQLite each run from a single file.

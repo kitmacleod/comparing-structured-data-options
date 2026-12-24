@@ -1,6 +1,8 @@
 ---
 title: "Go"
+pagetitle: "Go struct validation, encoding/json and JSON Schema"
 description: "Structs and encoding/json, plus validator. Watch for zero values."
+description-meta: "Validate JSON in Go with structs and validator, avoid the zero-value trap, and generate JSON Schema from a struct."
 ---
 
 **Use plain structs with `encoding/json`, and always add a validation step.** On its own, Go's decoder fills missing fields with zero values and says nothing.

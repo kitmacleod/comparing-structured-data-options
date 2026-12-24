@@ -1,6 +1,8 @@
 ---
 title: "Rust"
+pagetitle: "Rust data validation with serde, garde and schemars"
 description: "serde for the shape, garde for the rules, schemars for the contract."
+description-meta: "Use serde for the shape of your data, garde for rules on values, and schemars to publish a JSON Schema from Rust."
 ---
 
 **Start with serde, which nearly every Rust project already uses.** It turns JSON into your structs and refuses anything that doesn't fit. Add garde for rules on values and schemars to publish a schema.

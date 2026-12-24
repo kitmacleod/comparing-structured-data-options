@@ -1,6 +1,8 @@
 ---
 title: "JavaScript and TypeScript"
+pagetitle: "Zod vs Valibot and others: JavaScript and TypeScript validation"
 description: "Zod is the default; Zod Mini and Valibot are much smaller in the browser."
+description-meta: "Getting started with Zod for runtime validation and TypeScript types, and when Zod Mini, Valibot, TypeBox or Ajv fit better."
 ---
 
 **Use Zod unless you have a reason not to.** You write one definition and get runtime checks, a TypeScript type and a JSON Schema from it.
