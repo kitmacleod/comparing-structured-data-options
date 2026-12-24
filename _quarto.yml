@@ -18,6 +18,8 @@ website:
   repo-actions: [source, issue]
   search: true
   page-navigation: true
+  page-footer:
+    center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
   sidebar:
     style: floating
     contents:
@@ -72,5 +74,5 @@ format:
       theme: neutral
     include-after-body:
       - text: |
-          <script data-goatcounter="https://comparing-structured-data-options.goatcounter.com/count"
+          <script data-goatcounter="https://structured-data-options.goatcounter.com/count"
                   async src="//gc.zgo.at/count.js"></script>
