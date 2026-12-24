@@ -43,7 +43,7 @@ The speed figures are the best of seven runs (one for jsonschema) on a cloud mac
 
 **R:** [ellmer structured data](https://cloud.r-project.org/web/packages/ellmer/vignettes/structured-data.html) · [S7 classes](https://search.r-project.org/CRAN/packages/S7/vignettes/classes-objects.html) · [jsonvalidate](https://docs.ropensci.org/jsonvalidate/articles/jsonvalidate.html) · [pointblank](https://rstudio.github.io/pointblank/reference/index.html)
 
-**Tables and SQL:** [Table Schema](https://specs.frictionlessdata.io/table-schema/) · [frictionless for R](https://docs.ropensci.org/frictionless/articles/table-schema.html) · [DuckDB constraints](https://duckdb.org/docs/2.0/sql/constraints.html)
+**Tables and SQL:** [Table Schema](https://specs.frictionlessdata.io/table-schema/) · [frictionless for R](https://docs.ropensci.org/frictionless/articles/table-schema.html) · [DuckDB constraints](https://duckdb.org/docs/2.0/sql/constraints.html) · [DuckDB and SQLite files](https://duckdb.org/docs/2.0/core_extensions/sqlite)
 
 **Meaning and metadata:** [LinkML](https://linkml.io/) · [Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) · [CF conventions, from CEDA](https://help.ceda.ac.uk/article/4507-the-cf-metadata-convention)
 

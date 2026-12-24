@@ -51,9 +51,15 @@ A useful pattern is to write each check as a query that should return no rows. T
 
 | Choose | When |
 |---|---|
-| **DuckDB** | You analyse data on your own machine |
-| **SQLite** | You need a small, long-lived file that many programs can open. Create tables as `STRICT`, or it won't enforce column types, and switch on foreign keys |
+| **DuckDB** | You mostly ask questions of data you already have: totals, averages, joins across large tables |
+| **SQLite** | You mostly add, change and look up single records, as an app or a data entry form does |
 | **PostgreSQL** | Several people or programs write at the same time |
+
+**DuckDB or SQLite?** Think of a shop. SQLite is good at the till: many small, quick sales, each recorded safely. DuckDB is good in the back office: "what were average sales by month and region?" The usual terms are *transactional* for the first and *analytical* for the second.
+
+It's a rule of thumb, and the line is fuzzier than it was a few years ago. Each can do some of the other's job, and DuckDB can open a SQLite file directly, so you can collect data in one and analyse it in the other. For small data, either will do.
+
+If you choose SQLite, create tables as `STRICT`, or it won't enforce column types, and switch on foreign keys.
 
 ## Pluses and minuses
 
