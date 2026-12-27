@@ -19,6 +19,7 @@ website:
   search: true
   page-navigation: true
   page-footer:
+    right: "[Code on GitHub](https://github.com/kitmacleod/comparing-structured-data-options)"
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
   sidebar:
     style: floating
